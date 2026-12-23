@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+.cloudflare/
+.wrangler/
+.dev.vars*
+.account-id
+.vite/
+coverage/
+*.tsbuildinfo
