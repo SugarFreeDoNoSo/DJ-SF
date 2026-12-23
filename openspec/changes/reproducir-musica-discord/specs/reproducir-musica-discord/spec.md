@@ -1,5 +1,17 @@
 ## ADDED Requirements
 
+### Requirement: MUS-009 Compilación AOT en Docker
+
+La imagen SHALL ejecutar el programa compilado por Bun 1.5 sin duplicar el runtime.
+
+#### Scenario: Diagnóstico aislado
+- **WHEN** se ejecuta la imagen con el argumento diagnose
+- **THEN** se comprueban las dependencias de voz y el procesamiento Opus sin abrir una sesión en Discord.
+
+#### Scenario: Inicio sin configuración
+- **WHEN** la imagen arranca sin credenciales
+- **THEN** el programa compilado informa de la falta de token y termina con código 1.
+
 ### Requirement: MUS-001 Buscar y descargar audio de YouTube
 
 El script SHALL aceptar texto o un enlace de vídeo de YouTube, seleccionar un solo resultado y entregar audio por flujo sin archivos persistentes.

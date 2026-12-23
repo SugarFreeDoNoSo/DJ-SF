@@ -6,6 +6,8 @@ Quien está en un canal de voz quiere pedir música por nombre o enlace de YouTu
 
 ## What Changes
 
+- Compilar el programa con Bun 1.5 durante la construcción de Docker.
+
 - Incorporar un script de búsqueda y descarga de audio de YouTube.
 - Gestionar reproducción, cola y controles por servidor con comandos de barra.
 - Empaquetar el bot con Docker Compose y documentar cómo probarlo.

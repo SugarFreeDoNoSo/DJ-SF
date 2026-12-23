@@ -4,7 +4,14 @@ WORKDIR /app
 
 FROM base AS dependencies
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production --ignore-scripts
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --production --ignore-scripts
+
+FROM dependencies AS compiler
+COPY src ./src
+RUN --network=none bun compile src/docker.ts --outfile /app/dj-sf.aot \
+    --no-compile-runtime --no-compile-autoload-dotenv \
+    --packages external --aot-allow-code-from-disk
 
 FROM denoland/deno:bin-2.9.10@sha256:dcadea25f8b10026c9242f00d966e51563ef3adaee5d25cc9d2ae416835980c6 AS deno
 FROM mwader/static-ffmpeg:9.1-1@sha256:52d9dd0ea1d6521e6205634f27bb187860b1c5a4bb8f7f1279aded27184ae138 AS ffmpeg
@@ -31,4 +38,7 @@ CMD ["bun", "test"]
 
 FROM runtime AS bot
 COPY src ./src
-CMD ["bun", "src/main.ts"]
+COPY --from=compiler /app/dj-sf.aot ./
+ENV NODE_PATH=/app/node_modules
+RUN --network=none bun --aot-program-file /app/dj-sf.aot diagnose
+CMD ["bun", "--aot-program-file", "/app/dj-sf.aot"]

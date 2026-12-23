@@ -8,6 +8,8 @@ Reproducir una canción por petición, conservar el orden de la cola y permitir 
 
 ## Decisions
 
+- MUS-009 usa una etapa de compilación AOT y la misma versión de Bun en ejecución. Se comparte el runtime con el arranque del Worker. Las bibliotecas de voz permanecen externas para cargar los módulos nativos de la arquitectura de destino.
+
 - Usar Bun 1.5 para TypeScript, procesos, instalación y pruebas. Ejecutar el script de YouTube con argumentos separados, validar el destino y limitar el trabajo. Descargar bajo demanda mediante yt-dlp. El intérprete auxiliar de yt-dlp se elige según su compatibilidad con YouTube.
 - Preferir Opus sin recodificación y enviar el audio por tuberías. Los procesos auxiliares no reciben el token. Evitar el almacenamiento permanente de medios y cancelar la descarga al saltar, salir o apagar el bot.
 - Usar discord.js y @discordjs/voice con soporte de DAVE. Solicitar únicamente los eventos de servidores y estados de voz. Gestionar una conexión y una cola acotada en memoria por servidor. Rechazar controles desde otro canal y desconectar al terminar.
